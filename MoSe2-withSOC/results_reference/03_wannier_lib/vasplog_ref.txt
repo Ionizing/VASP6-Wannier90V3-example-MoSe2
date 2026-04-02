@@ -1,0 +1,66 @@
+ running on    8 total cores
+ distrk:  each k-point on    8 cores,    1 groups
+ distr:  one band on    1 cores,    8 groups
+ vasp.6.3.0 20Jan22 (build Oct 03 2022 14:51:58) complex                        
+  
+ POSCAR found type information on POSCAR MoSe
+ POSCAR found :  2 types and       3 ions
+ Reading from existing POTCAR
+ scaLAPACK will be used
+ -----------------------------------------------------------------------------
+|                                                                             |
+|           W    W    AA    RRRRR   N    N  II  N    N   GGGG   !!!           |
+|           W    W   A  A   R    R  NN   N  II  NN   N  G    G  !!!           |
+|           W    W  A    A  R    R  N N  N  II  N N  N  G       !!!           |
+|           W WW W  AAAAAA  RRRRR   N  N N  II  N  N N  G  GGG   !            |
+|           WW  WW  A    A  R   R   N   NN  II  N   NN  G    G                |
+|           W    W  A    A  R    R  N    N  II  N    N   GGGG   !!!           |
+|                                                                             |
+|     For optimal performance we recommend to set                             |
+|       NCORE = 2 up to number-of-cores-per-socket                            |
+|     NCORE specifies how many cores store one orbital (NPAR=cpu/NCORE).      |
+|     This setting can greatly improve the performance of VASP for DFT.       |
+|     The default, NCORE=1 might be grossly inefficient on modern             |
+|     multi-core architectures or massively parallel machines. Do your        |
+|     own testing! More info at https://www.vasp.at/wiki/index.php/NCORE      |
+|     Unfortunately you need to use the default for GW and RPA                |
+|     calculations (for HF NCORE is supported but not extensively tested      |
+|     yet).                                                                   |
+|                                                                             |
+ -----------------------------------------------------------------------------
+
+ Reading from existing POTCAR
+ LDA part: xc-table for Pade appr. of Perdew
+ POSCAR found type information on POSCAR MoSe
+ POSCAR found :  2 types and       3 ions
+ WARNING: stress and forces are not correct
+ POSCAR, INCAR and KPOINTS ok, starting setup
+ FFT: planning ... GRIDC
+ FFT: planning ... GRID_SOFT
+ FFT: planning ... GRID
+ WAVECAR not read
+ reading imaginary part of occupancies ...
+ charge-density read from file: MoSe2                                   
+ reading imaginary part of occupancies ...
+ magnetization density read from file 1
+ reading imaginary part of occupancies ...
+ magnetization density read from file 2
+ reading imaginary part of occupancies ...
+ magnetization density read from file 3
+ entering main loop
+       N       E                     dE             d eps       ncg     rms          rms(c)
+DAV:   1     0.683620107349E+02    0.68362E+02   -0.42862E+03 46344   0.283E+02
+DAV:   2    -0.146083391376E+02   -0.82970E+02   -0.77866E+02 57816   0.917E+01
+DAV:   3    -0.199601458825E+02   -0.53518E+01   -0.52549E+01 56128   0.224E+01
+DAV:   4    -0.200235737224E+02   -0.63428E-01   -0.63412E-01 54296   0.271E+00
+DAV:   5    -0.200243008124E+02   -0.72709E-03   -0.72708E-03 54032   0.254E-01
+DAV:   6    -0.200243159543E+02   -0.15142E-04   -0.15142E-04 54888   0.349E-02
+DAV:   7    -0.200243164006E+02   -0.44633E-06   -0.44633E-06 54208   0.509E-03
+DAV:   8    -0.200243164169E+02   -0.16239E-07   -0.16243E-07 54272   0.883E-04
+DAV:   9    -0.200243164176E+02   -0.67780E-09   -0.67154E-09 43472   0.156E-04
+ Calling wannier_setup of wannier90 in library mode
+ Wannier90 mode
+ Computing MMN (overlap matrix elements)
+ Computing AMN (projections onto localized orbitals)
+ Calling wannier_run of wannier90 in library mode (check wannier90.wout)
+   1 F= -.20024316E+02 E0= -.20024316E+02  d E =-.121413E-14  mag=     0.0000     0.0000     0.0000

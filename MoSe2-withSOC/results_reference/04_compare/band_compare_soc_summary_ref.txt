@@ -1,0 +1,8 @@
+Band-run E-fermi used for alignment = -0.769600 eV
+Compared DFT bands 5-26 against 22 Wannier bands
+RMS mismatch over all points = 0.000099 eV
+RMS mismatch for |E-EF| < 3 eV = 0.000118 eV
+Gamma-point max mismatch = 0.000000 eV
+Maximum absolute mismatch = 0.004310 eV
+DFT gap estimate = 1.330204 eV
+Wannier gap estimate = 1.330119 eV

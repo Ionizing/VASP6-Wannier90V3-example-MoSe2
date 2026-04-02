@@ -1,0 +1,135 @@
+ running on    8 total cores
+ distrk:  each k-point on    8 cores,    1 groups
+ distr:  one band on    1 cores,    8 groups
+ vasp.6.3.0 20Jan22 (build Oct 03 2022 14:20:10) complex                        
+  
+ POSCAR found type information on POSCAR MoSe
+ POSCAR found :  2 types and       3 ions
+ Reading from existing POTCAR
+ scaLAPACK will be used
+ -----------------------------------------------------------------------------
+|                                                                             |
+|           W    W    AA    RRRRR   N    N  II  N    N   GGGG   !!!           |
+|           W    W   A  A   R    R  NN   N  II  NN   N  G    G  !!!           |
+|           W    W  A    A  R    R  N N  N  II  N N  N  G       !!!           |
+|           W WW W  AAAAAA  RRRRR   N  N N  II  N  N N  G  GGG   !            |
+|           WW  WW  A    A  R   R   N   NN  II  N   NN  G    G                |
+|           W    W  A    A  R    R  N    N  II  N    N   GGGG   !!!           |
+|                                                                             |
+|     For optimal performance we recommend to set                             |
+|       NCORE = 2 up to number-of-cores-per-socket                            |
+|     NCORE specifies how many cores store one orbital (NPAR=cpu/NCORE).      |
+|     This setting can greatly improve the performance of VASP for DFT.       |
+|     The default, NCORE=1 might be grossly inefficient on modern             |
+|     multi-core architectures or massively parallel machines. Do your        |
+|     own testing! More info at https://www.vasp.at/wiki/index.php/NCORE      |
+|     Unfortunately you need to use the default for GW and RPA                |
+|     calculations (for HF NCORE is supported but not extensively tested      |
+|     yet).                                                                   |
+|                                                                             |
+ -----------------------------------------------------------------------------
+
+ Reading from existing POTCAR
+ LDA part: xc-table for Pade appr. of Perdew
+ POSCAR found type information on POSCAR MoSe
+ POSCAR found :  2 types and       3 ions
+ WARNING: stress and forces are not correct
+ POSCAR, INCAR and KPOINTS ok, starting setup
+ FFT: planning ... GRIDC
+ FFT: planning ... GRID_SOFT
+ FFT: planning ... GRID
+ WAVECAR not read
+ charge-density read from file: MoSe2                                   
+ entering main loop
+       N       E                     dE             d eps       ncg     rms          rms(c)
+DAV:   1     0.675564271613E+02    0.67556E+02   -0.46557E+03  8712   0.375E+02
+DAV:   2    -0.144383811242E+02   -0.81995E+02   -0.76786E+02 11256   0.107E+02
+DAV:   3    -0.199036468160E+02   -0.54653E+01   -0.53976E+01 11136   0.288E+01
+DAV:   4    -0.199680022493E+02   -0.64355E-01   -0.64346E-01  9912   0.356E+00
+DAV:   5    -0.199687650632E+02   -0.76281E-03   -0.76280E-03 11344   0.348E-01
+DAV:   6    -0.199687799921E+02   -0.14929E-04   -0.14929E-04 10040   0.478E-02
+DAV:   7    -0.199687804017E+02   -0.40957E-06   -0.40956E-06 11448   0.679E-03
+DAV:   8    -0.199687804159E+02   -0.14202E-07   -0.14221E-07 10056   0.114E-03
+DAV:   9    -0.199687804165E+02   -0.56298E-09   -0.56337E-09 10168   0.191E-04
+ Calling wannier_setup of wannier90 in library mode
+ Wannier90 mode
+ Computing MMN (overlap matrix elements)
+ Computing AMN (projections onto localized orbitals)
+ Calling wannier_run of wannier90 in library mode (check wannier90.wout)
+[SciNat:2773813:0:2773813] Caught signal 11 (Segmentation fault: Sent by the kernel at address (nil))
+[SciNat:2773807:0:2773807] Caught signal 11 (Segmentation fault: Sent by the kernel at address (nil))
+[SciNat:2773808:0:2773808] Caught signal 11 (Segmentation fault: Sent by the kernel at address (nil))
+[SciNat:2773809:0:2773809] Caught signal 11 (Segmentation fault: Sent by the kernel at address (nil))
+==== backtrace (tid:2773813) ====
+ 0 0x0000000000012cf0 __funlockfile()  :0
+ 1 0x0000000000145c91 rml::internal::LocalLOCImpl<8, 32>::get()  /nfs/site/proj/openmp/promo/20190814/cet-enabled/tbbmalloc/build/linux_intel64_icc_cc4.4.6_libc2.12_kernel2.6.32_release/../../src/tbbmalloc/frontend.cpp:2229
+ 2 0x0000000000145c91 rml::internal::MemoryPool::getFromLLOCache()  /nfs/site/proj/openmp/promo/20190814/cet-enabled/tbbmalloc/build/linux_intel64_icc_cc4.4.6_libc2.12_kernel2.6.32_release/../../src/tbbmalloc/frontend.cpp:2271
+ 3 0x00000000001465c4 rml::internal::allocateAligned()  /nfs/site/proj/openmp/promo/20190814/cet-enabled/tbbmalloc/build/linux_intel64_icc_cc4.4.6_libc2.12_kernel2.6.32_release/../../src/tbbmalloc/frontend.cpp:2370
+ 4 0x00000000001465c4 scalable_aligned_malloc()  /nfs/site/proj/openmp/promo/20190814/cet-enabled/tbbmalloc/build/linux_intel64_icc_cc4.4.6_libc2.12_kernel2.6.32_release/../../src/tbbmalloc/frontend.cpp:3097
+ 5 0x000000000234c8f3 for_allocate()  ???:0
+ 6 0x0000000000802ddb wave_mp_newwav_r_()  <redacted_path>
+ 7 0x0000000000b04eac charge_mp_soft_charge_()  <redacted_path>
+ 8 0x0000000000cd4207 us_mp_set_charge_()  <redacted_path>
+ 9 0x0000000001119615 force_and_stress_()  <redacted_path>
+10 0x0000000001d9b7fe MAIN__()  <redacted_path>
+11 0x0000000000410f22 main()  ???:0
+12 0x000000000003ad85 __libc_start_main()  ???:0
+13 0x0000000000410e29 _start()  ???:0
+=================================
+forrtl: severe (174): SIGSEGV, segmentation fault occurred
+Image              PC                Routine            Line        Source             
+vasp_std           00000000023166DA  Unknown               Unknown  Unknown
+libpthread-2.28.s  000014A5DD949CF0  Unknown               Unknown  Unknown
+libiomp5.so        000014A5DFCD9C91  Unknown               Unknown  Unknown
+libiomp5.so        000014A5DFCDA5C4  Unknown               Unknown  Unknown
+vasp_std           000000000234C8F3  Unknown               Unknown  Unknown
+vasp_std           0000000000802DDB  wave_mp_newwav_r_         970  wave.F
+vasp_std           0000000000B04EAC  charge_mp_soft_ch          86  charge.F
+vasp_std           0000000000CD4207  us_mp_set_charge_        1189  us.F
+vasp_std           0000000001119615  force_and_stress_        1409  force.F
+vasp_std           0000000001D9B7FE  MAIN__                   3308  main.F
+vasp_std           0000000000410F22  Unknown               Unknown  Unknown
+libc-2.28.so       000014A5DD229D85  __libc_start_main     Unknown  Unknown
+vasp_std           0000000000410E29  Unknown               Unknown  Unknown
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 0 PID 2773806 RUNNING AT SciNat
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 1 PID 2773807 RUNNING AT SciNat
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 2 PID 2773808 RUNNING AT SciNat
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 3 PID 2773809 RUNNING AT SciNat
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 4 PID 2773810 RUNNING AT SciNat
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 5 PID 2773811 RUNNING AT SciNat
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   RANK 6 PID 2773812 RUNNING AT SciNat
+=   KILLED BY SIGNAL: 9 (Killed)
+===================================================================================

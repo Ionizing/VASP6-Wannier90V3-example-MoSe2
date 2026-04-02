@@ -1,0 +1,47 @@
+SYSTEM = MoSe2 monolayer Wannier library mode
+PREC = Accurate
+ENCUT = 300
+EDIFF = 1E-8
+ISMEAR = 0
+SIGMA = 0.05
+ALGO = None
+NELM = 1
+ICHARG = 11
+ISTART = 1
+ISPIN = 1
+LASPH = .TRUE.
+LREAL = .FALSE.
+LMAXMIX = 4
+ISYM = 0
+NBANDS = 24
+LWAVE = .FALSE.
+LCHARG = .FALSE.
+LWANNIER90 = .TRUE.
+LWANNIER90_RUN = .TRUE.
+LWRITE_MMN_AMN = .TRUE.
+NUM_WANN = 11
+WANNIER90_WIN = "
+exclude_bands : 1-2
+guiding_centres = true
+num_iter = 1000
+conv_tol = 1.0d-10
+dis_num_iter = 5000
+dis_win_min = -8.0
+dis_win_max = 3.3
+dis_froz_min = -8.0
+dis_froz_max = -0.5
+bands_plot = true
+bands_num_points = 100
+bands_plot_format = gnuplot
+
+begin projections
+Mo:d
+Se:p
+end projections
+
+begin kpoint_path
+G 0.000000 0.000000 0.000000 M 0.500000 0.000000 0.000000
+M 0.500000 0.000000 0.000000 K 0.333333 0.333333 0.000000
+K 0.333333 0.333333 0.000000 G 0.000000 0.000000 0.000000
+end kpoint_path
+"
